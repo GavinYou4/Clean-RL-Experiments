@@ -20,3 +20,4 @@
 10. Now, I'm moving on to DQN - I just copy pasted the CleanRL's dqn repository and ran a quick smoke test to see if it works and it did so I will move onto running it with 499712 steps like before and evaluating how that performed.
 11. Ran the full 499712 steps with DQN - found that they ran quicker than the ppo ones - they averaged about 46 seconds to complete but they each took around 270,000 steps to reach a 100-episode mean that was greater than 475. So PPO got to the 475 average quicker on 4 out of the 5 seeds.
 12. I graphed the DQN results against the PPO results. From what I see, PPO did better (baseline); probably have to change some hyperparameters for the DQN to be better
+13. Just spent some time outside of experiments and wrote comments on the ppo file since before I didn't really understand what was happening in there now I have a slightly better idea
