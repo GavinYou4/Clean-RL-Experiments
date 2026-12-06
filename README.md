@@ -38,4 +38,10 @@
        3 |        282,820 |     160,580 |    +122,240 |           496.53
        4 |        290,036 |     236,380 |     +53,656 |           491.13
        5 |        346,196 |     165,016 |    +181,180 |           479.14
-       
+16. For my last experiment with this, I updated the epoch size to 8 instead of 4 - so the PPO passes through the experience 8 times now. The results were not consistent at all - 3 seeds saved around 100k steps each but the other two took around 100k steps more; my guess is that if the experience has a bad signal than over training it on twice the amount of run throughs is bad. Here's the results:
+    Seed | Earlier epochs | 8 epochs | Steps saved
+       1 |        132,664 |  265,392 |    -132,728
+       2 |        260,680 |  135,432 |    +125,248
+       3 |        160,580 |  118,584 |     +41,996
+       4 |        236,380 |  163,260 |     +73,120
+       5 |        165,016 |  243,248 |     -78,232
