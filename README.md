@@ -30,3 +30,12 @@
        4 |      292,859 |      203,057 |     +89,802
        5 |      263,651 |      214,587 |     +49,064
     Not only did it get to the goal faster than the DQN, it also get there in less steps than the baseline PPO ones (but still not quite as good ast he 64-step PPO ones). Next I am going to play more with PPO and the other hyperparameters.
+15. I edited the learning rate of the PPO from 0.00025 to 0.0005 which is now double the old learning rate - the hypothesis is that it should get there quicker since it's learning faster, I feel like more significant annealing could counteract any negative stuff that comes with this overcorrection
+    a. RESULTS: it was indeed much better, they reached an average of 475 in around 180k steps for most of them which is significantly better than the baseline results AND it did this quickly - while decreasing batch size increased the compile time, this one didn't, averaging a time of only about 40 seconds.
+    Seed | Baseline steps | Tuned steps | Steps saved | Tuned final mean
+       1 |        258,312 |     132,664 |    +125,648 |           493.92
+       2 |        258,932 |     260,680 |      -1,748 |           471.82
+       3 |        282,820 |     160,580 |    +122,240 |           496.53
+       4 |        290,036 |     236,380 |     +53,656 |           491.13
+       5 |        346,196 |     165,016 |    +181,180 |           479.14
+       
