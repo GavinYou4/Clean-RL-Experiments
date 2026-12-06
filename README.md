@@ -21,3 +21,12 @@
 11. Ran the full 499712 steps with DQN - found that they ran quicker than the ppo ones - they averaged about 46 seconds to complete but they each took around 270,000 steps to reach a 100-episode mean that was greater than 475. So PPO got to the 475 average quicker on 4 out of the 5 seeds.
 12. I graphed the DQN results against the PPO results. From what I see, PPO did better (baseline); probably have to change some hyperparameters for the DQN to be better
 13. Just spent some time outside of experiments and wrote comments on the ppo file since before I didn't really understand what was happening in there now I have a slightly better idea
+14. Now, I ran the DQN algorithm with --exploration-fraction 0.25 (before it was 0.5 as default). Now it is exploring less and the hypothesis is that it will reach higher returns sooner but the trade off is that it could hurt learning.
+    a. RESULTS: they each ran in about 51 seconds, slightly longer than the baseline DQN ones, but same as the baseilne PPO ones. In terms of how quickly they reached an average return of 475, the ones with lower exploration did get there quicker:
+    Seed | DQN baseline | Explore 0.25 | Steps saved
+       1 |      273,053 |      283,804 |     -10,751
+       2 |      262,720 |      233,648 |     +29,072
+       3 |      283,342 |      187,769 |     +95,573
+       4 |      292,859 |      203,057 |     +89,802
+       5 |      263,651 |      214,587 |     +49,064
+    Not only did it get to the goal faster than the DQN, it also get there in less steps than the baseline PPO ones (but still not quite as good ast he 64-step PPO ones). Next I am going to play more with PPO and the other hyperparameters.
