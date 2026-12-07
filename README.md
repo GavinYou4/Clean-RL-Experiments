@@ -100,3 +100,14 @@ Basically, when there are only two possible actions, softmax can be simplified i
 So before, we sampled an action from the softmax probability distribution
 But this time, we just use sigmoid probability instead of calculating softmax.
 This makes PPO faster since there's no distribution object this time, it uses random number comparison instead of general purpose categorical sampling. Note this only works because it's specialized for two actions.
+
+6. I originally hypothesized that moving this onto my gpu (macbook silicon) would make it run faster. But because the neural networks were so small, the GPU kernel dispatch and GPU-GPU synchronization probably brought move overhead than the GPU acceleration saved. Testing showed that the GPU implementation was about 13x slower: 
+
+| Device | Runtime | Final SPS |
+|---|---:|---:|
+| CPU (optimized) | 21.58s | 24,061 |
+| GPU (MPS) | 275.53s | 1,819 |
+
+The GPU implementation was approximately 12.77x slower.
+
+So I will return to CPU and try the JAX and end-to-end compilation stuff

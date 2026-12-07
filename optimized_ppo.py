@@ -174,7 +174,17 @@ if __name__ == "__main__":
     torch.manual_seed(args.seed)
     torch.backends.cudnn.deterministic = args.torch_deterministic
 
-    device = torch.device("cuda" if torch.cuda.is_available() and args.cuda else "cpu")
+
+    # TRIED but didn't work
+    # device = torch.device(
+    #     "mps" if torch.backends.mps.is_available() else "cpu"
+    # )
+    device = torch.device(
+        "cuda" if torch.cuda.is_available() and args.cuda else "cpu"
+    )
+
+
+    print(f"Using device: {device}")
 
     # env setup
     envs = gym.vector.SyncVectorEnv(
@@ -222,7 +232,14 @@ if __name__ == "__main__":
             # TRY NOT TO MODIFY: execute the game and log data.
             next_obs, reward, terminations, truncations, infos = envs.step(action.cpu().numpy())
             next_done = np.logical_or(terminations, truncations)
-            rewards[step] = torch.tensor(reward).to(device).view(-1)
+            rewards[step] = torch.as_tensor(
+                reward, dtype=torch.float32, device=device
+            ).view(-1)
+            
+            # TRIED BUT DIDNT WORK
+            # rewards[step] = torch.as_tensor(
+            #     reward, dtype=torch.float32, device=device
+            # ).view(-1)
             next_obs, next_done = torch.Tensor(next_obs).to(device), torch.Tensor(next_done).to(device)
 
             if "final_info" in infos:
