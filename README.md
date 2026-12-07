@@ -62,10 +62,18 @@
     So: most time was being spent on policy inference and PPO optimization I will focus onthings that can shorten those. Also The time to beat right now is 36.55 seconds.
 3. First thing I tried was decreasing the amount of threads - originally, my pytorch was running on 6 cpu threads which isn't really necessary when we're dealing with really small actor and critic neural networks (like only 2x64 neurons each). Having multiple threads requires the CPU to distribute work and coordinate memory access - that's why for smaller one's it might be better to go in and change it to 1 thread.
     a. The results: the real time spent didnt change but the total CPU time decreased by about 80% (from 167.06s to 33.13s). This means we were able to train PPO in the same amount of time while using significantly fewer CPU resources.
-a. The results: the real time spent didn't change, but total CPU time decreased by about 80%. We were able to train PPO in the same amount of time while using significantly fewer CPU resources.
 | Metric | 6 Threads | 1 Thread |
 |---|---:|---:|
 | Wall-clock time | 28.36s | 28.37s |
 | User CPU time | 140.48s | 28.45s |
 | System CPU time | 26.58s | 4.68s |
 | Total CPU time | 167.06s | 33.13s |
+4. I noticed that on each rollout collection step, PPO calculates the entropy of the action distribution but just disposes it without even using it. This makes about 124,928 useless calculations. So I modified the get action and value function to only calculate the entropy during PPO optimization.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Wall-clock time | 28.37s | 26.78s |
+| Total CPU time | 33.13s | 31.47s |
+
+This resulted in a 5.60% reduction in training time without
+modifying the learning algorithm.
