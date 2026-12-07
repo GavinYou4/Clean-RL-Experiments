@@ -24,14 +24,16 @@
 14. Now, I ran the DQN algorithm with --exploration-fraction 0.25 (before it was 0.5 as default). Now it is exploring less and the hypothesis is that it will reach higher returns sooner but the trade off is that it could hurt learning.
     a. RESULTS: they each ran in about 51 seconds, slightly longer than the baseline DQN ones, but same as the baseilne PPO ones. In terms of how quickly they reached an average return of 475, the ones with lower exploration did get there quicker:
     
-    Seed | DQN baseline | Explore 0.25 | Steps saved
-       1 |      273,053 |      283,804 |     -10,751
-       2 |      262,720 |      233,648 |     +29,072
-       3 |      283,342 |      187,769 |     +95,573
-       4 |      292,859 |      203,057 |     +89,802
-       5 |      263,651 |      214,587 |     +49,064
 
-       
+    | Seed | DQN baseline | Explore 0.25 | Steps saved |
+    | --- | ---: | ---: | ---: |
+    | 1 | 273,053 | 283,804 | -10,751 |
+    | 2 | 262,720 | 233,648 | +29,072 |
+    | 3 | 283,342 | 187,769 | +95,573 |
+    | 4 | 292,859 | 203,057 | +89,802 |
+    | 5 | 263,651 | 214,587 | +49,064 |
+
+
     Not only did it get to the goal faster than the DQN, it also get there in less steps than the baseline PPO ones (but still not quite as good ast he 64-step PPO ones). Next I am going to play more with PPO and the other hyperparameters.
 15. I edited the learning rate of the PPO from 0.00025 to 0.0005 which is now double the old learning rate - the hypothesis is that it should get there quicker since it's learning faster, I feel like more significant annealing could counteract any negative stuff that comes with this overcorrection
     a. RESULTS: it was indeed much better, they reached an average of 475 in around 180k steps for most of them which is significantly better than the baseline results AND it did this quickly - while decreasing batch size increased the compile time, this one didn't, averaging a time of only about 40 seconds.
