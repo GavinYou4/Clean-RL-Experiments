@@ -86,3 +86,17 @@
 
 This resulted in a 5.60% reduction in training time without
 modifying the learning algorithm.
+
+5. Since CartPole only has two possible actions, I replaced the general-purpose Categorical sampling during rollout collection with simpler binary sampling using sigmoid. This preserves the same mathematical action distribution while reducing the number of operations needed.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Wall-clock time | 26.78s | 21.58s |
+| Total CPU time | 31.47s | 26.57s |
+
+This reduced runtime by 19.42%
+
+Basically, when there are only two possible actions, softmax can be simplified into a sigmoid
+So before, we sampled an action from the softmax probability distribution
+But this time, we just use sigmoid probability instead of calculating softmax.
+This makes PPO faster since there's no distribution object this time, it uses random number comparison instead of general purpose categorical sampling. Note this only works because it's specialized for two actions.

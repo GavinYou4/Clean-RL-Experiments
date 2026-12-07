@@ -120,10 +120,26 @@ class Agent(nn.Module):
 
     def get_action_and_value(self, x, action=None, compute_entropy=True):
         logits = self.actor(x)
+
+        if action is None and not compute_entropy:
+            difference = logits[:, 1] - logits[:, 0]
+            probability = torch.sigmoid(difference)
+
+            action = (torch.rand_like(probability) < probability).long()
+
+            logprob = -torch.nn.functional.softplus(
+                torch.where(action.bool(), -difference, difference)
+            )
+
+            return action, logprob, None, self.critic(x)
+
         probs = Categorical(logits=logits)
+
         if action is None:
             action = probs.sample()
+
         entropy = probs.entropy() if compute_entropy else None
+
         return action, probs.log_prob(action), entropy, self.critic(x)
 
 
