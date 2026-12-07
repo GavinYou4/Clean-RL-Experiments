@@ -23,15 +23,19 @@
 13. Just spent some time outside of experiments and wrote comments on the ppo file since before I didn't really understand what was happening in there now I have a slightly better idea
 14. Now, I ran the DQN algorithm with --exploration-fraction 0.25 (before it was 0.5 as default). Now it is exploring less and the hypothesis is that it will reach higher returns sooner but the trade off is that it could hurt learning.
     a. RESULTS: they each ran in about 51 seconds, slightly longer than the baseline DQN ones, but same as the baseilne PPO ones. In terms of how quickly they reached an average return of 475, the ones with lower exploration did get there quicker:
+    
     Seed | DQN baseline | Explore 0.25 | Steps saved
        1 |      273,053 |      283,804 |     -10,751
        2 |      262,720 |      233,648 |     +29,072
        3 |      283,342 |      187,769 |     +95,573
        4 |      292,859 |      203,057 |     +89,802
        5 |      263,651 |      214,587 |     +49,064
+
+       
     Not only did it get to the goal faster than the DQN, it also get there in less steps than the baseline PPO ones (but still not quite as good ast he 64-step PPO ones). Next I am going to play more with PPO and the other hyperparameters.
 15. I edited the learning rate of the PPO from 0.00025 to 0.0005 which is now double the old learning rate - the hypothesis is that it should get there quicker since it's learning faster, I feel like more significant annealing could counteract any negative stuff that comes with this overcorrection
     a. RESULTS: it was indeed much better, they reached an average of 475 in around 180k steps for most of them which is significantly better than the baseline results AND it did this quickly - while decreasing batch size increased the compile time, this one didn't, averaging a time of only about 40 seconds.
+
 | Seed | Baseline steps | Tuned steps | Steps saved | Tuned final mean |
 | --- | ---: | ---: | ---: | ---: |
 | 1 | 258,312 | 132,664 | +125,648 | 493.92 |
@@ -40,6 +44,7 @@
 | 4 | 290,036 | 236,380 | +53,656 | 491.13 |
 | 5 | 346,196 | 165,016 | +181,180 | 479.14 |
 16. For my last experiment with this, I updated the epoch size to 8 (with still 0.0005 learning rate) instead of 4 - so the PPO passes through the experience 8 times now. The results were not consistent at all - 3 seeds saved around 100k steps each but the other two took around 100k steps more; my guess is that if the experience has a bad signal than over training it on twice the amount of run throughs is bad. Here's the results:
+
 | Seed | 4 epochs | 8 epochs | Steps saved |
 | --- | ---: | ---: | ---: |
 | 1 | 132,664 | 265,392 | -132,728 |
@@ -52,6 +57,7 @@
 ## Running it faster
 1. I made a new file - faster_ppo.py for making it faster
 2. First, I added some code to profile where most of the time was being spent. The results were as follows:
+
 | Category | Time (s) | Percentage |
 |---|---:|---:|
 | Policy inference | 14.997 | 41.29% |
@@ -62,6 +68,7 @@
     So: most time was being spent on policy inference and PPO optimization I will focus onthings that can shorten those. Also The time to beat right now is 36.55 seconds.
 3. First thing I tried was decreasing the amount of threads - originally, my pytorch was running on 6 cpu threads which isn't really necessary when we're dealing with really small actor and critic neural networks (like only 2x64 neurons each). Having multiple threads requires the CPU to distribute work and coordinate memory access - that's why for smaller one's it might be better to go in and change it to 1 thread.
     a. The results: the real time spent didnt change but the total CPU time decreased by about 80% (from 167.06s to 33.13s). This means we were able to train PPO in the same amount of time while using significantly fewer CPU resources.
+
 | Metric | 6 Threads | 1 Thread |
 |---|---:|---:|
 | Wall-clock time | 28.36s | 28.37s |
