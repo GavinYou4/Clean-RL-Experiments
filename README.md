@@ -32,16 +32,18 @@
     Not only did it get to the goal faster than the DQN, it also get there in less steps than the baseline PPO ones (but still not quite as good ast he 64-step PPO ones). Next I am going to play more with PPO and the other hyperparameters.
 15. I edited the learning rate of the PPO from 0.00025 to 0.0005 which is now double the old learning rate - the hypothesis is that it should get there quicker since it's learning faster, I feel like more significant annealing could counteract any negative stuff that comes with this overcorrection
     a. RESULTS: it was indeed much better, they reached an average of 475 in around 180k steps for most of them which is significantly better than the baseline results AND it did this quickly - while decreasing batch size increased the compile time, this one didn't, averaging a time of only about 40 seconds.
-    Seed | Baseline steps | Tuned steps | Steps saved | Tuned final mean
-       1 |        258,312 |     132,664 |    +125,648 |           493.92
-       2 |        258,932 |     260,680 |      -1,748 |           471.82
-       3 |        282,820 |     160,580 |    +122,240 |           496.53
-       4 |        290,036 |     236,380 |     +53,656 |           491.13
-       5 |        346,196 |     165,016 |    +181,180 |           479.14
+| Seed | Baseline steps | Tuned steps | Steps saved | Tuned final mean |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 258,312 | 132,664 | +125,648 | 493.92 |
+| 2 | 258,932 | 260,680 | -1,748 | 471.82 |
+| 3 | 282,820 | 160,580 | +122,240 | 496.53 |
+| 4 | 290,036 | 236,380 | +53,656 | 491.13 |
+| 5 | 346,196 | 165,016 | +181,180 | 479.14 |
 16. For my last experiment with this, I updated the epoch size to 8 (with still 0.0005 learning rate) instead of 4 - so the PPO passes through the experience 8 times now. The results were not consistent at all - 3 seeds saved around 100k steps each but the other two took around 100k steps more; my guess is that if the experience has a bad signal than over training it on twice the amount of run throughs is bad. Here's the results:
-    Seed | Earlier epochs | 8 epochs | Steps saved
-       1 |        132,664 |  265,392 |    -132,728
-       2 |        260,680 |  135,432 |    +125,248
-       3 |        160,580 |  118,584 |     +41,996
-       4 |        236,380 |  163,260 |     +73,120
-       5 |        165,016 |  243,248 |     -78,232
+| Seed | 4 epochs | 8 epochs | Steps saved |
+| --- | ---: | ---: | ---: |
+| 1 | 132,664 | 265,392 | -132,728 |
+| 2 | 260,680 | 135,432 | +125,248 |
+| 3 | 160,580 | 118,584 | +41,996 |
+| 4 | 236,380 | 163,260 | +73,120 |
+| 5 | 165,016 | 243,248 | -78,232 |
