@@ -111,3 +111,21 @@ This makes PPO faster since there's no distribution object this time, it uses ra
 The GPU implementation was approximately 12.77x slower.
 
 So I will return to CPU and try the JAX and end-to-end compilation stuff
+
+7. I switched to JAX by using PureJaxRL's PPO implementation. From what I understand so far, JAX (as opposed to pytorch) lets us compile the entire training pipeline (environment stepping, inference, GAE, optimization), reducing load on Python and lets compiler fuse operations. The results were:
+
+| Metric | Result |
+|---|---:|
+| Compilation time | 0.783s |
+| Training execution time | 4.750s |
+| Total wall-clock time | 7.86s |
+| Total transitions | 499,712 |
+
+And comparing that to our original ppo file: 
+
+| Implementation | Runtime | Speedup |
+|---|---:|---:|
+| Original PyTorch PPO | 28.36s | 1.00x |
+| End-to-end compiled JAX PPO | 7.86s | 3.61x |
+
+So: Just by switching to JAX, we got a 3x faster runtime. Also, this was entirely done on cpu (not mps or cuda).
